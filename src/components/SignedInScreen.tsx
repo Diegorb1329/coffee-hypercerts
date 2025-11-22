@@ -2,6 +2,7 @@
 
 import { useEvmAddress, useIsSignedIn } from "@coinbase/cdp-hooks";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   createPublicClient,
   http,
@@ -79,6 +80,29 @@ export default function SignedInScreen() {
     <>
       <Header />
       <main className="main flex-col-container flex-grow">
+        {/* Identity Section */}
+        <p className="page-heading">Identity Verification</p>
+        <div className="main-inner flex-col-container">
+          <div className="card">
+            <div className="flex flex-col gap-4 p-4">
+              <div className="flex items-center justify-between">
+                <span className="font-medium">Proof of Humanity</span>
+                <Link 
+                  href="/verify"
+                  className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors"
+                >
+                  Verify with ZKPassport
+                </Link>
+              </div>
+              <p className="text-sm text-gray-500">
+                Verify you are a real human to enable advanced features.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <hr className="page-divider" />
+
         <p className="page-heading">Fund your EVM wallet on Base</p>
         <div className="main-inner flex-col-container">
           <div className="card card--user-balance">
